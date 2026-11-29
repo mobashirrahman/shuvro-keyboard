@@ -41,5 +41,12 @@ Compiled into the engine, each under its own licence:
 |---|---|---|
 | [okkhor](https://github.com/gulshan/okkhor) | MIT, Gulshanur Rahman | letter by letter conversion |
 | [fst](https://github.com/BurntSushi/fst) | MIT or Unlicense, Andrew Gallant | the word index |
-| [emojicon](https://github.com/OpenBangla/emojicon) | MIT | emoji names |
+| [emojicon](https://github.com/mominul/emojicon) | MIT, Muhammad Mominul Huque | emoji names |
 | [serde, serde_json](https://serde.rs), itoa, memchr, zmij | MIT or Apache-2.0 | reading and writing JSON |
+
+The licence texts are in [LICENSES/third-party.txt](LICENSES/third-party.txt),
+written by `tools/third_party.py`.
+
+The letter in the icon is drawn from [Baloo Da 2](https://github.com/EkType/Baloo2),
+Copyright 2019 The Baloo 2 Project Authors, under the SIL Open Font License 1.1.
+The font itself is not included.

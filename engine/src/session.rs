@@ -19,7 +19,6 @@ use crate::emoji::Emoji;
 use crate::split::split;
 use crate::store::Store;
 use crate::suggest::{Sources, Suggester};
-use crate::translit::fix;
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 use std::path::PathBuf;
@@ -280,15 +279,18 @@ impl Engine {
         view
     }
 
+    /// Never empty while composing: a lone backtick converts to nothing, and
+    /// the user must still see that there is something to delete.
     fn shown(&self, session: u64) -> String {
         let Some(c) = self.sessions.get(&session) else { return String::new() };
-        if !self.settings.suggestions {
-            return c.candidates.first().map_or_else(String::new, |c| c.text.clone());
-        }
-        if !self.settings.inline_bangla {
-            return c.buffer.clone();
-        }
-        format!("{}{}{}", c.prefix, self.suggester.translit.convert(&c.term), c.suffix)
+        let text = if !self.settings.suggestions {
+            c.candidates.first().map_or_else(String::new, |c| c.text.clone())
+        } else if self.settings.inline_bangla {
+            format!("{}{}{}", c.prefix, self.suggester.translit.convert(&c.term), c.suffix)
+        } else {
+            String::new()
+        };
+        if text.is_empty() { c.buffer.clone() } else { text }
     }
 
     fn committed(&mut self, session: u64, text: String) -> View {
@@ -462,11 +464,6 @@ fn curl(marks: &str, closes: bool) -> String {
         c => c,
     };
     marks.chars().map(swap).collect()
-}
-
-/// The key a replacement is stored under.
-pub fn replacement_key(term: &str) -> String {
-    fix(term.trim())
 }
 
 #[cfg(test)]
@@ -710,6 +707,17 @@ mod tests {
         typed(&mut e, "ami");
         assert_eq!(e.finish(S).commit.as_deref(), Some("ami"));
         assert_eq!(e.finish(S).commit, None);
+    }
+
+    #[test]
+    fn something_is_shown_while_composing() {
+        let mut e = engine();
+        for suggestions in [true, false] {
+            e.settings.suggestions = suggestions;
+            e.clear(S);
+            assert_eq!(typed(&mut e, "`").text, "`");
+            assert!(e.backspace(S, false).handled);
+        }
     }
 
     #[test]

@@ -76,10 +76,6 @@ impl Suggester {
         self.cache.clear();
     }
 
-    pub fn built_in_replacements(&self) -> impl Iterator<Item = (&str, &str)> {
-        self.autocorrect.iter().map(|(k, v)| (*k, *v))
-    }
-
     pub fn replacement(&self, term: &str, memory: &dyn Memory) -> Option<String> {
         let key = fix(term);
         match memory.replacement(&key) {

@@ -65,11 +65,6 @@ impl Lexicon {
         walk.visit(index.root(), 0, Output::zero());
         walk.found
     }
-
-    pub fn contains(&self, word: &str) -> bool {
-        let key: Option<Vec<u8>> = word.chars().map(symbol::encode).collect();
-        self.index.as_ref().zip(key).is_some_and(|(index, key)| index.get(key).is_some())
-    }
 }
 
 struct Walk<'a> {

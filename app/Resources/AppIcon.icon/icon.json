@@ -1,0 +1,18 @@
+{
+  "fill" : {
+    "linear-gradient" : [
+      "display-p3:0.10000,0.56000,0.43000,1.00000",
+      "display-p3:0.01500,0.27000,0.21500,1.00000"
+    ]
+  },
+  "groups" : [
+    {
+      "layers" : [
+        { "glass" : true, "image-name" : "letter.svg", "name" : "letter" }
+      ],
+      "shadow" : { "kind" : "neutral", "opacity" : 0.5 },
+      "translucency" : { "enabled" : false, "value" : 0.5 }
+    }
+  ],
+  "supported-platforms" : { "squares" : [ "macOS" ] }
+}

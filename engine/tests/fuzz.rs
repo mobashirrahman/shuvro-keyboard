@@ -52,6 +52,7 @@ fn random_keys() {
             _ => e.type_text(session, &keys[random(keys.len())]),
         };
         assert!(view.candidates.is_empty() || view.selected < view.candidates.len());
+        assert!(!view.panel || !view.text.is_empty(), "composing is always visible");
         if view.commit.is_some() {
             assert!(view.text.is_empty() && !view.panel, "a commit ends the composition");
         }
