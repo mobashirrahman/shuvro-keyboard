@@ -15,14 +15,12 @@ enum Installer {
     }
 
     enum Problem: LocalizedError {
-        case notBundled, notRegistered, notEnabled, notSelected
+        case notBundled, notRegistered, notSelected
 
         var errorDescription: String? {
             switch self {
             case .notBundled: "This copy of Shuvro does not contain the keyboard. Download or build the app again."
             case .notRegistered: "macOS did not accept the keyboard. Log out and in again, then try once more."
-            case .notEnabled:
-                "macOS did not turn the keyboard on. Add it in System Settings, under Keyboard, Text Input, Edit."
             case .notSelected: "macOS did not switch to Shuvro. Choose it from the input menu."
             }
         }
@@ -62,6 +60,9 @@ enum Installer {
         try await enable()
     }
 
+    /// The first time, macOS does not turn the keyboard on. It answers that all
+    /// went well and opens System Settings, where only the user can add it. So
+    /// the answer is not relied on; `status` says what really happened.
     static func enable() async throws {
         guard TISRegisterInputSource(destination as CFURL) == noErr else { throw Problem.notRegistered }
         // macOS notices a new keyboard after a moment.
@@ -72,7 +73,7 @@ enum Installer {
             try await Task.sleep(for: .milliseconds(250))
         }
         guard let found else { throw Problem.notRegistered }
-        guard TISEnableInputSource(found) == noErr else { throw Problem.notEnabled }
+        TISEnableInputSource(found)
     }
 
     static func select() throws {

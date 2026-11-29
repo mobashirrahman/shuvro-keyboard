@@ -38,8 +38,10 @@ open build/Shuvro.app
 ```
 
 Press **Set Up** in the app. It copies the keyboard to
-`~/Library/Input Methods` and turns it on. Then switch to it with Control-Space
-or the globe key.
+`~/Library/Input Methods` and opens System Settings, because macOS lets only you
+add a new keyboard. Next to Input Sources press **Edit**, then **+**, choose
+Bangla, then Shuvro, and press **Add**. Switch to it with Control-Space or the
+globe key.
 
 The build is signed for your own Mac only. To share it, set `SIGN_IDENTITY` to a
 Developer ID and notarize the result.

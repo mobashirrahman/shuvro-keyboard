@@ -47,6 +47,7 @@ private struct StatusCard: View {
         }
         .padding(20)
         .background(.background.secondary, in: .rect(cornerRadius: 20))
+        .task { await model.watchKeyboard() }
     }
 
     private var good: Bool { model.keyboard == .ready || model.keyboard == .inUse }
@@ -55,7 +56,7 @@ private struct StatusCard: View {
         switch model.keyboard {
         case .missing: "keyboard.badge.ellipsis"
         case .different: "arrow.triangle.2.circlepath"
-        case .off: "power"
+        case .off: "hand.tap"
         case .ready, .inUse: "checkmark.circle.fill"
         }
     }
@@ -64,7 +65,7 @@ private struct StatusCard: View {
         switch model.keyboard {
         case .missing: "Set up the keyboard"
         case .different: "Update the keyboard"
-        case .off: "The keyboard is off"
+        case .off: "One step left: add the keyboard"
         case .ready: "Shuvro is ready"
         case .inUse: "You are typing with Shuvro"
         }
@@ -72,9 +73,12 @@ private struct StatusCard: View {
 
     private var detail: String {
         switch model.keyboard {
-        case .missing: "Adds Shuvro to your input sources. Your other keyboards stay as they are."
+        case .missing: "Installs Shuvro, then opens System Settings for you to add it. Your other keyboards stay as they are."
         case .different: "This app contains a different version than the one you are using."
-        case .off: "It is installed, but not among your input sources."
+        case .off: """
+            macOS asks you to add it yourself. In System Settings, next to Input Sources, press Edit, then +. \
+            Choose Bangla, then Shuvro, and press Add.
+            """
         case .ready: "Press Control-Space or the globe key to switch to it."
         case .inUse: "Press Control-Space or the globe key to switch to another keyboard."
         }
@@ -84,7 +88,7 @@ private struct StatusCard: View {
         switch model.keyboard {
         case .missing: ("Set Up", Installer.install)
         case .different: ("Update", Installer.install)
-        case .off: ("Turn On", Installer.enable)
+        case .off: ("Open Settings", Installer.enable)
         case .ready: ("Use Now", { try Installer.select() })
         case .inUse: nil
         }

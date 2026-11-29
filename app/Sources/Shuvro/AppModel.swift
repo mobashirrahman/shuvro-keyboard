@@ -88,6 +88,15 @@ final class AppModel {
 
     // Keyboard
 
+    /// Keeps the status right while the user adds the keyboard in System
+    /// Settings, which is in front of this app at the time.
+    func watchKeyboard() async {
+        while !Task.isCancelled {
+            refreshKeyboard()
+            try? await Task.sleep(for: .seconds(1))
+        }
+    }
+
     func perform(_ action: () async throws -> Void) async {
         do {
             try await action()
