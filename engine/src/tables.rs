@@ -1,0 +1,58 @@
+// SPDX-License-Identifier: MPL-2.0
+
+/// Word groups by first letter. The index stores the groups of each word as a
+/// bit mask over this list. Shared with `build.rs`.
+pub const TABLES: [&str; 48] = [
+    "a",
+    "aa",
+    "b",
+    "bh",
+    "c",
+    "ch",
+    "d",
+    "dd",
+    "ddh",
+    "dh",
+    "e",
+    "g",
+    "gh",
+    "h",
+    "i",
+    "ii",
+    "j",
+    "jh",
+    "k",
+    "kh",
+    "khandatta",
+    "l",
+    "m",
+    "n",
+    "nga",
+    "nn",
+    "nya",
+    "o",
+    "oi",
+    "ou",
+    "p",
+    "ph",
+    "r",
+    "rr",
+    "rrh",
+    "rri",
+    "s",
+    "sh",
+    "ss",
+    "t",
+    "th",
+    "tt",
+    "tth",
+    "u",
+    "uu",
+    "y",
+    "z",
+    "extra",
+];
+
+pub fn mask(names: &[&str]) -> u64 {
+    TABLES.iter().enumerate().filter(|(_, t)| names.contains(t)).fold(0, |m, (i, _)| m | 1 << i)
+}
